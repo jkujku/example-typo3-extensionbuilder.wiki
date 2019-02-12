@@ -21,3 +21,25 @@ You need:
 
 1. TYPO3 9.5 LTS https://get.typo3.org/
 2. Extension Builder for 9.5 https://github.com/FriendsOfTYPO3/extension_builder
+
+***
+
+### Prerequisites
+
+1. Get your TYPO3 ready.
+2. Install Extension Builder and enable "round trip mode".
+3. Add a SysFolder at page tree.
+
+### Initial extension
+
+1. Create an extension with key my_extkey
+2. Add a backend module 
+3. Add a first class named MyParentClass with the following options:
+ * Is aggregate root? => yes
+ * Default actions => list, show
+ * Property => title (String)
+4. Save and install your extension
+5. Adapt the database changes using the Maintenance/Database Analyzer tool
+
+
+

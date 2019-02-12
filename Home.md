@@ -13,11 +13,11 @@ We will focus on:
 
 You should know this before:
 
-1. Extbase programming in TYPO3 
-2. Single-table-inheritance
-3. Extension Builder
+1. Extbase programming in TYPO3 https://docs.typo3.org/typo3cms/ExtbaseGuide/Extbase/Index.html
+2. Single-table-inheritance https://docs.typo3.org/typo3cms/ExtbaseFluidBook/6-Persistence/5-modeling-the-class-hierarchy.html
+3. Extension Builder https://docs.typo3.org/typo3cms/extensions/extension_builder/
 
 You need:
 
 1. TYPO3 9.5 LTS https://get.typo3.org/
-2. Extension Builder for 9.5 
+2. Extension Builder for 9.5 https://github.com/FriendsOfTYPO3/extension_builder

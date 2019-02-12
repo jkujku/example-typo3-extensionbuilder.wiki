@@ -33,7 +33,7 @@ You need:
 ### Initial extension
 
 1. Create an extension with key my_extkey
-2. Add a backend module 
+2. Add a backend module named mybemodule
 3. Add a first class named MyParentClass with the following options:
  * Is aggregate root? => yes
  * Default actions => list, show
@@ -41,5 +41,7 @@ You need:
 4. Save and install your extension
 5. Adapt the database changes using the Maintenance/Database Analyzer tool
 
+![](https://raw.githubusercontent.com/jkujku/example-typo3-extensionbuilder/master/img/1_parent_class_be_module.png)
 
+***
 

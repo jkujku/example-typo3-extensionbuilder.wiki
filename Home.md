@@ -44,4 +44,16 @@ You need:
 ![](https://raw.githubusercontent.com/jkujku/example-typo3-extensionbuilder/master/img/1_parent_class_be_module.png)
 
 ***
+### OverwriteSettings 
+
+The extension Builder generates and overrides files. This can be configured, so we have to set some merge options. Our aim is to generate as much as possible and inject our specific settings without being overwritten. 
+
+Edit YAML-File typo3conf/ext/my_extkey/Configuration/ExtensionBuilder/settings.yaml (it's a YAML, so be carefull with spaces and tabs...)
+
+* ext_localconf.php: merge
+* ext_tables.php: merge
+* ext_tables.sql: merge
+* ext_typoscript_setup.typoscript: merge
+
+After saving this and reopening and saving the extension the Extension Builder will add a marker "## EXTENSION BUILDER DEFAULTS END TOKEN" to those files. We can now add our own code below this line and the Extension Builder will respect this.
 

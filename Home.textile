@@ -104,5 +104,20 @@ The Extension Builder will now:
   }
 }</pre>
 
+h3. Fix the error
+
+If you now go to the module list and try to create an object of our new classes you will get an error message, saying: "TCA table tx_myextkey_domain_model_myparentclass ctrl['type'] is set to tx_extbase_type, but this field does not exist in the database of this table".
+
+!https://github.com/jkujku/example-typo3-extensionbuilder/raw/master/img/3_error_mess.png!
+
+This is true, that field does not exist yet. It is our key for single-table-inheritance. So edit the SQL file typo3conf/ext/my_extkey/ext_tables.sql and insert the following below the Extension Builder marker:
+
+<pre>## EXTENSION BUILDER DEFAULTS END TOKEN...
+#
+# Table structure for table 'tx_myextkey_domain_model_myparentclass'
+#
+CREATE TABLE tx_myextkey_domain_model_myparentclass (
+    tx_extbase_type varchar(255) DEFAULT '' NOT NULL,
+);</pre>
 
 

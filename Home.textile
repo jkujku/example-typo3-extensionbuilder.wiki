@@ -124,12 +124,25 @@ h2. First Child Object
 
 It's recommended to clear the cache now.
 
-Now you should be able to add your first ParentClass and ChildClass objects using the module List. 
+Now you should be able to add your first MyParentClass and MyChildClass objects using the module List. The MyChildClass object has a second tab to insert a "subtitle".
 
 Congratulations.
 
+!https://github.com/jkujku/example-typo3-extensionbuilder/raw/master/img/5_first_child_class_object.png!
+
 h2. Extend ChildClass with ChildsChildClass
 
+We can repeat the steps of extending a class, and extend extending classes to. Open your extension with Extension Builder and add a new Model Object using this options:
 
+* Property => subsubtitle
+* Is Aggregate root? => yes
+* Map to existing table => tx_myextkey_domain_model_myparentclass
+* Extend existing model class => \MyVendor\MyExtkey\Domain\Model\MyChildClass 
+
+!https://github.com/jkujku/example-typo3-extensionbuilder/raw/master/img/7_child_child_class.png!
+
+The Extension Builder will add the mapping at cms/typo3conf/ext/my_extkey/ext_typoscript_setup.typoscript and generate all depending files. 
+
+Try to add an object of MyChildsChildClass. Congratulations again.
 
 

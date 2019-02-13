@@ -143,7 +143,7 @@ We can repeat the steps of extending a class, and extend extending classes to. O
 
 The Extension Builder will add the mapping at cms/typo3conf/ext/my_extkey/ext_typoscript_setup.typoscript and generate all depending files. 
 
-Try to add an object of MyChildsChildClass. We have three instances in one database table. Some habe more properties filled in (subtitle, subsubtitle). The field tx_extbase_type holds an identifier for the class.
+Try to add an object of MyChildsChildClass. We have three instances in one database table "tx_myextkey_domain_model_myparentclass". Some have more properties filled in (subtitle, subsubtitle). The field tx_extbase_type holds an identifier for the class.
 
 !https://github.com/jkujku/example-typo3-extensionbuilder/raw/master/img/8c_datenbank.png!
 

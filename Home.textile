@@ -213,6 +213,8 @@ config.tx_extbase {
     }
 } </pre>
 
-Ready. Done. You can know see the third object of type MyParentClass at your own backend module, too.
+Ready. Done. 
+
+You can know see the third object of type MyParentClass at your own backend module, too.
 
 !https://github.com/jkujku/example-typo3-extensionbuilder/raw/master/img/10_backend_module.png!

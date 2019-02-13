@@ -110,7 +110,7 @@ If you now go to the module list and try to create an object of our new classes 
 
 !https://github.com/jkujku/example-typo3-extensionbuilder/raw/master/img/3_error_mess.png!
 
-This is true, that field does not exist yet. It is our key for single-table-inheritance. So edit the SQL file typo3conf/ext/my_extkey/ext_tables.sql and insert the following below the Extension Builder marker:
+This is true, that field does not exist yet. It is our key for single-table-inheritance and we specified it in our TCA via ['ctrl']['type']. So edit the SQL file typo3conf/ext/my_extkey/ext_tables.sql and insert the following below the Extension Builder marker. After doing so run the database analyzer tool to update the table.
 
 <pre>## EXTENSION BUILDER DEFAULTS END TOKEN...
 #
@@ -119,5 +119,17 @@ This is true, that field does not exist yet. It is our key for single-table-inhe
 CREATE TABLE tx_myextkey_domain_model_myparentclass (
     tx_extbase_type varchar(255) DEFAULT '' NOT NULL,
 );</pre>
+
+h2. First Child Object
+
+It's recommended to clear the cache now.
+
+Now you should be able to add your first ParentClass and ChildClass objects using the module List. 
+
+Congratulations.
+
+h2. Extend ChildClass with ChildsChildClass
+
+
 
 

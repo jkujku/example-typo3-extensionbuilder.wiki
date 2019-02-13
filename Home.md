@@ -30,6 +30,8 @@ You need:
 2. Install Extension Builder and enable "round trip mode".
 3. Add a SysFolder at page tree.
 
+***
+
 ### Initial extension
 
 1. Create an extension with key my_extkey
@@ -44,6 +46,7 @@ You need:
 ![](https://raw.githubusercontent.com/jkujku/example-typo3-extensionbuilder/master/img/1_parent_class_be_module.png)
 
 ***
+
 ### OverwriteSettings 
 
 The extension Builder generates and overrides files. This can be configured, so we have to set some merge options. Our aim is to generate as much as possible and inject our specific settings without being overwritten. 
@@ -56,4 +59,20 @@ Edit YAML-File typo3conf/ext/my_extkey/Configuration/ExtensionBuilder/settings.y
 * ext_typoscript_setup.typoscript: merge
 
 After saving this and reopening and saving the extension the Extension Builder will add a marker "## EXTENSION BUILDER DEFAULTS END TOKEN" to those files. We can now add our own code below this line and the Extension Builder will respect this.
+
+***
+
+### Child Class
+
+1. Create a directory and a file at typo3conf/ext/my_extkey/Configuration/TCA/Overrides/tx_myextkey_domain_model_myparentclass.php with following content:
+
+<?php
+defined('TYPO3_MODE') || die();
+if (!isset($GLOBALS['TCA']['tx_myextkey_domain_model_myparentclass']['ctrl']['type'])) {
+$GLOBALS['TCA']['tx_myextkey_domain_model_myparentclass']['ctrl']['type'] = 'tx_extbase_type';
+} 
+
+2. Reopen your extension with Extension Builder and create a new ModelObject with following properties:
+
+
 

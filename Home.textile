@@ -153,6 +153,33 @@ h2. The backend module
 
 In the first steps we created a backend module "mybemodule". 
 
-But this still comes up with an error message: "The technical reason is: No template was found. View could not be resolved for action "list" in class MyVendor\MyExtkey\Controller\MyParentClassController"
+h3. Fix the error
 
+Our module still comes up with an error message: "The technical reason is: No template was found. View could not be resolved for action "list" in class MyVendor\MyExtkey\Controller\MyParentClassController"
+
+We have to include our TypoScript setup. You can do this including the TypoScript via module Template, where you have to create a new "Root Template". Or you can add the following command at typo3conf/ext/my_extkey/ext_tables.php (below the Extension Builder marker). 
+
+<pre>## EXTENSION BUILDER DEFAULTS END TOKEN...
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTypoScript('my_extkey', 'setup', '<INCLUDE_TYPOSCRIPT: source="FILE:EXT:my_extkey/Configuration/TypoScript/setup.typoscript">');</pre>
+
+You can now open your module and see the template for action "list".
+
+h3. Storage PID
+
+But there are no entry at our list! The MyParentClassController tries to load the three objects from MyParentClassRepository, but they cannot be found. The storage PID is missing. This is the uid of the SysFolder where we added our objects. You could specify this PID at TypoScript, but in our case we just want to ignore it. 
+
+Add the following code to MyParentClassRepository (typo3conf/ext/my_extkey/Classes/Domain/Repository/MyParentClassRepository.php)
+
+<pre>public function initializeObject()
+    {
+
+        /** @var \TYPO3\CMS\Extbase\Persistence\Generic\QuerySettingsInterface $querySettings */
+        $querySettings = $this->objectManager->get(\TYPO3\CMS\Extbase\Persistence\Generic\Typo3QuerySettings::class);
+        $querySettings->setRespectStoragePage(false);
+        $this->setDefaultQuerySettings($querySettings);
+    }</pre>
+
+h3. Subclass Repositories
+
+If you aim to use the subclass repositories one day, you should now correct the class inheritance. Instead of extending "\TYPO3\CMS\Extbase\Persistence\Repository" they should inherit their real parent.
 

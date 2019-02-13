@@ -75,6 +75,8 @@ Reopen your extension with Extension Builder and create a new ModelObject MyChil
  * Map to existing table => tx_myextkey_domain_model_myparentclass
  * Extend existing model class => \MyVendor\MyExtkey\Domain\Model\MyParentClass
 
+!https://raw.githubusercontent.com/jkujku/example-typo3-extensionbuilder/master/img/2_child_class.png!
+
 h3. Save
 
 Save extension. 

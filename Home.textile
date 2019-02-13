@@ -22,6 +22,10 @@ You need:
 # TYPO3 9.5 LTS "https://get.typo3.org/":https://get.typo3.org/
 # Extension Builder for 9.5 "https://github.com/FriendsOfTYPO3/extension_builder":https://github.com/FriendsOfTYPO3/extension_builder
 
+You may:
+
+# Download the example as ready-to-use extension here.
+
 h2. Prerequisites
 
 # Get your TYPO3 ready.

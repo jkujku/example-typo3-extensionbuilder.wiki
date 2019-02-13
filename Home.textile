@@ -149,4 +149,10 @@ Try to add an object of MyChildsChildClass. We have three instances in one datab
 
 Congratulations again!
 
+h2. The backend module
+
+In the first steps we created a backend module "mybemodule". 
+
+But this still comes up with an error message: "The technical reason is: No template was found. View could not be resolved for action "list" in class MyVendor\MyExtkey\Controller\MyParentClassController"
+
 

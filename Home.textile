@@ -191,3 +191,24 @@ and
 
 <pre>class MyChildClassRepository extends \MyVendor\MyExtkey\Domain\Repository\MyParentClassRepository{}</pre>
 
+h3. One missing
+
+Why do we see one MyChildClass object, one MyChildsChildClass object, but no MyParentClass object?
+
+The Extension Builder insert the class and table mapping into the TypoScript configuration at typo3conf/ext/my_extkey/ext_typoscript_setup.typoscript. But there is no mapping for the parent class itself. So wee add this below the line.
+
+<pre>## EXTENSION BUILDER DEFAULTS END TOKEN...
+config.tx_extbase {
+    persistence {
+        classes {
+            MyVendor\MyExtkey\Domain\Model\MyParentClass {
+                mapping {
+                    tableName = tx_myextkey_domain_model_myparentclass
+                    recordType = Tx_MyExtkey_MyParentClass
+                }
+            }
+        }
+    }
+} </pre>
+
+Ready. Done. You can know see the third object of type MyParentClass at your own backend module, too.

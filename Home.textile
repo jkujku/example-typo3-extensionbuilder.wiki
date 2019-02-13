@@ -13,14 +13,14 @@ We will focus on:
 
 You should know this before:
 
-# Extbase programming in TYPO3 https://docs.typo3.org/typo3cms/ExtbaseGuide/Extbase/Index.html
-# Single-table-inheritance https://docs.typo3.org/typo3cms/ExtbaseFluidBook/6-Persistence/5-modeling-the-class-hierarchy.html
-# Extension Builder https://docs.typo3.org/typo3cms/extensions/extension_builder/
+# Extbase programming in TYPO3 (https://docs.typo3.org/typo3cms/ExtbaseGuide/Extbase/Index.html)
+# Single-table-inheritance (https://docs.typo3.org/typo3cms/ExtbaseFluidBook/6-Persistence/5-modeling-the-class-hierarchy.html)
+# Extension Builder (https://docs.typo3.org/typo3cms/extensions/extension_builder/)
 
 You need:
 
-# TYPO3 9.5 LTS https://get.typo3.org/
-# Extension Builder for 9.5 https://github.com/FriendsOfTYPO3/extension_builder
+# TYPO3 9.5 LTS (https://get.typo3.org/)
+# Extension Builder for 9.5 (https://github.com/FriendsOfTYPO3/extension_builder)
 
 h2. Prerequisites
 

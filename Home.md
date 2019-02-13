@@ -66,13 +66,46 @@ After saving this and reopening and saving the extension the Extension Builder w
 
 1. Create a directory and a file at typo3conf/ext/my_extkey/Configuration/TCA/Overrides/tx_myextkey_domain_model_myparentclass.php with following content:
 
-<?php
-defined('TYPO3_MODE') || die();
-if (!isset($GLOBALS['TCA']['tx_myextkey_domain_model_myparentclass']['ctrl']['type'])) {
-$GLOBALS['TCA']['tx_myextkey_domain_model_myparentclass']['ctrl']['type'] = 'tx_extbase_type';
-} 
+`<?php`
+
+`defined('TYPO3_MODE') || die();`
+
+`if (!isset($GLOBALS['TCA']['tx_myextkey_domain_model_myparentclass']['ctrl']['type'])) {`
+
+`$GLOBALS['TCA']['tx_myextkey_domain_model_myparentclass']['ctrl']['type'] = 'tx_extbase_type';`
+
+`} `
 
 2. Reopen your extension with Extension Builder and create a new ModelObject with following properties:
+
+ * Property => subTitle (String)
+ * Is aggregate root? => yes 
+ * Map to existing table => tx_myextkey_domain_model_myparentclass
+ * Extend existing model class => \MyVendor\MyExtkey\Domain\Model\MyParentClass
+
+3. Save extension. The Extension Builder will now: 
+
+ * Extend the TCA configuration at typo3conf/ext/my_extkey/Configuration/TCA/Overrides/tx_myextkey_domain_model_myparentclass.php
+ * Create your child class' and the respective repository
+ * Create a file typo3conf/ext/my_extkey/ext_typoscript_setup.typoscript with class mapping configuration
+
+`config.tx_extbase {`
+  `persistence {`
+    `classes {`
+      `MyVendor\MyExtkey\Domain\Model\MyParentClass {`
+        `subclasses {`
+          `Tx_MyExtkey_MyChildClass = MyVendor\MyExtkey\Domain\Model\MyChildClass`
+        `}`
+      `}`
+      `MyVendor\MyExtkey\Domain\Model\MyChildClass {`
+        `mapping {`
+          `tableName = tx_myextkey_domain_model_myparentclass`
+          `recordType = Tx_MyExtkey_MyChildClass`
+        `}`
+      `}`
+    `}`
+  `}`
+`} `
 
 
 

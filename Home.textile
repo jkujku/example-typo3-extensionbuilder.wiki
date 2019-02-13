@@ -179,7 +179,15 @@ Add the following code to MyParentClassRepository (typo3conf/ext/my_extkey/Class
         $this->setDefaultQuerySettings($querySettings);
     }</pre>
 
+After doing so you should see some objects an your bend module.
+
 h3. Subclass Repositories
 
 If you aim to use the subclass repositories one day, you should now correct the class inheritance. Instead of extending "\TYPO3\CMS\Extbase\Persistence\Repository" they should inherit their real parent.
+
+<pre>class MyChildsChildClassRepository extends \MyVendor\MyExtkey\Domain\Repository\MyChildClassRepository{}</pre>
+
+and
+
+<pre>class MyChildClassRepository extends \MyVendor\MyExtkey\Domain\Repository\MyParentClassRepository{}</pre>
 
